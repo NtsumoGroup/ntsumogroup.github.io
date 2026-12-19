@@ -16,6 +16,13 @@
         }
       });
     }
+    // Carry the same service into the prefilled WhatsApp message.
+    var whatsapp = document.querySelector("a.btn[href^='https://wa.me/']");
+    if (requestedService && whatsapp) {
+      var waUrl = new URL(whatsapp.href);
+      waUrl.searchParams.set("text", "Hi Ntsumo, I'm interested in your " + requestedService + " service.");
+      whatsapp.href = waUrl.toString();
+    }
   } catch (ignore) {}
   function show(message, kind) { status.textContent = message; status.className = "form-status " + kind; }
   form.addEventListener("submit", function (event) {
